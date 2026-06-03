@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm run *)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Start-Sleep -Seconds 10; Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 20 | Select-Object -ExpandProperty StatusCode)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 15; \"Status: $\\($r.StatusCode\\)\"; $r.Content | Select-String \"Timelines|Imperio|error\" | Select-Object -First 5)",
+      "PowerShell(node --version)",
+      "PowerShell($r = Invoke-WebRequest \"http://localhost:3000/timelines/0b52d380-7f33-4332-bdf9-3135e7b94105\" -UseBasicParsing -TimeoutSec 15; \"Status: $\\($r.StatusCode\\)\"; $r.Content | Select-String \"Fundación|Imperio|political|Político|ring-4\" | Select-Object -First 4)",
+      "PowerShell(New-Item *)",
+      "PowerShell($r = Invoke-WebRequest \"http://localhost:3000/compare\" -UseBasicParsing -TimeoutSec 15; \"Status: $\\($r.StatusCode\\)\"; $r.Content | Select-String \"Comparar|Imperio|Revolución|grid-cols-2\" | Select-Object -First 4)",
+      "PowerShell($r = Invoke-WebRequest \"http://localhost:3000/compare\" -UseBasicParsing -TimeoutSec 15; \"Status: $\\($r.StatusCode\\)\"; $r.Content | Select-String \"LANE_H|chartTotalW|pxPerYear|scrollbar|min-w-0|overflow-x-auto\" | Select-Object -First 4)",
+      "PowerShell(winget install *)",
+      "PowerShell(gh *)",
+      "PowerShell(git *)",
+      "PowerShell(git add *)"
+    ]
+  }
+}
