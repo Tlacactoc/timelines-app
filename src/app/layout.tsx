@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import AuthNav from "@/components/AuthNav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,9 +31,12 @@ export default function RootLayout({
             <a href="/" className="font-semibold text-neutral-900 dark:text-neutral-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
               Timelines Históricos
             </a>
-            <a href="/compare" className="text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
-              Comparar
-            </a>
+            <div className="flex items-center gap-4">
+              <a href="/compare" className="text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
+                Comparar
+              </a>
+              <AuthNav />
+            </div>
           </div>
         </nav>
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
